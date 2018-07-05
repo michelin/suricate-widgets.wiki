@@ -1,6 +1,6 @@
 A widget is a folder containing a list of files inside.<br/>
 
-**content.html**<br/>
+### **content.html**<br/>
 This file is used to display the widget on a dashboard.<br/>
 It containt the HTML code of the widget.<br/>
 It's a template so you can define or display conditional content with mustache [Documentation](https://mustache.github.io/mustache.5.html)
@@ -23,7 +23,7 @@ By default, the root div of a widget defined the html class "".widget-< SURI_INS
 To avoid the html escape of an mustache value, you can used {{{key}}} with three brackets<br/>
 You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
 
-**description.yml**<br/>
+### **description.yml**<br/>
 File used to describe the widget.
 
 ```yml
@@ -41,7 +41,7 @@ The delay field is the time between two updates for your widget (in seconds). Wh
 You can also add a field called 'info' to display a warning message on the interface.<br/>
 The field 'timeout' is also available to override the default widget timeout (in seconds). 
 
-**script.js**<br/>
+### **script.js**<br/>
 The widget script is launched by the backend (not in the browser).<br/>
 Your script must define on top all variables required by the user for your widget
 <u>Documentation</u>
@@ -123,7 +123,7 @@ function run (){
 ```
 
 
-**style.css**<br/>
+### **style.css**<br/>
 File used to display widget style.<br/>
 it's a pure css style file.<br/>
 All widget syle must be prefixed by ".widget.< technicalname >", the technicalname must be defined in the description.yml.<br/>
