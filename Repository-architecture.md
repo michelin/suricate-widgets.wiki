@@ -1,0 +1,23 @@
+- **Content folder**
+    - **Category 1**
+        - **Widget**
+            - **Widget name 1**
+                -  content.hml (HTML content of the widget)
+                -  description.yml (Widget description)
+                -  image.png (Widget image)
+                -  script.js (Widget script used to launch widget processing)
+                -  style.css  (Widget style)
+            - **Widget name 2**
+                -  content.hml (HTML content of the widget)
+                -  description.yml (Widget description)
+                -  image.png (Widget image)
+                -  script.js (Widget script used to launch widget processing)
+                -  style.css  (Widget style)
+        - description.yml (Category description)
+        - icon file (category icon optional)
+    - **Category 2**
+        - description.yml (Category description)
+        - icon file (category icon optional)
+- **libraries**
+    - chart.js (list of libraries used by widgets)
+    - ...
