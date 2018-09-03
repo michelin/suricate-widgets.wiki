@@ -1,11 +1,12 @@
-A widget is a folder containing a list of files inside.<br/>
+A widget is a folder containing a list of files inside, for more information on the widgets folder structure you can read our [dedicated topic](https://github.com/suricate-io/widgets/wiki/Repository-architecture). 
 
-### **content.html**<br/>
+# Mandatory Files
+## **Content.html**<br/>
 This file is used to display the widget on a dashboard.<br/>
-It containt the HTML code of the widget.<br/>
-It's a template so you can define or display conditional content with mustache [Documentation](https://mustache.github.io/mustache.5.html)
 
+It contains the HTML code of the widget.<br/>
 ```html
+<!-- Example of an HTML widget file -->
 <div class="grid-stack-item-content-inner">
     <h1 class="title">Gitlab users</h1>
     <h2 class="value">{{currentValue}}</h2>
@@ -15,22 +16,47 @@ It's a template so you can define or display conditional content with mustache [
 </div>
 <p class="more-info">#Number of user</p>
 ```
+- It's a template so you can define or display conditional content with mustache [(Documentation)](https://mustache.github.io/mustache.5.html)
+- You can use variables : 
+   - Define in the **params.yml file** of the widget 
+   - Define in the **description.yml file** of the related category.
+   - For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
 
-In this file, you can also used all variables defined in the script.js.<br/>
-The variable SURI_INSTANCE_ID is also available, it's used to defined the widget instance id to target a specific widget.<br/>
-By default, the root div of a widget defined the html class "".widget-< SURI_INSTANCE_ID >"<br/>
-
-To avoid the html escape of an mustache value, you can used {{{key}}} with three brackets<br/>
+To avoid the html escape of a mustache value, you can used {{{key}}} with three brackets<br/>
 You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
+
+- If you need to use inline Javascript for some treatment you can do it in this file.
+```javascript
+// Example of inline JS
+<script>
+    $(function(){
+        function updateDate() {
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
+            setTimeout(updateDate, 500);
+        }
+        updateDate();
+    });
+</script>
+```
+
+
+
+
+
+
+
 
 ### **description.yml**<br/>
 File used to describe the widget.
 
 ```yml
+# Example of this file with all the fields
 name: Gitlab Users 
 description: Widget used to display the current number of user in gitlab
 technicalName: gituser
 delay: 300
+timeout: 60
 libraries:
   - d3.js
   - timeknots.js
@@ -127,3 +153,9 @@ function run (){
 File used to display widget style.<br/>
 it's a pure css style file.<br/>
 All widget syle must be prefixed by ".widget.< technicalname >", the technicalname must be defined in the description.yml.<br/>
+
+
+# Optional Files
+
+
+
