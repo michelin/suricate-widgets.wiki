@@ -4,6 +4,6 @@ You'll find informations here about :
 
 ### 🔧 Technical
 * [Repository architecture](https://github.com/suricate-io/widgets/wiki/Repository-architecture)
-* [Widget Creation](https://github.com/suricate-io/widgets/wiki/How-create-a-Widget)
+* [How to create a widget](https://github.com/suricate-io/widgets/wiki/How-create-a-Widget)
 
 ## _And more to come 🎉_
