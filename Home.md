@@ -3,7 +3,7 @@
 You'll find informations here about :
 
 ### 🔧 Technical
-* [[Repository Organisation]]
+* [[Repository archtecture]]
 * [[Widget Creation]]
 
 ## _And more to come 🎉_
