@@ -19,6 +19,8 @@
   - **Category 2**
     - description.yml (Category description)
     - icon file (category icon optional)
-- **libraries**
-  - chart.js (list of libraries used by widgets)
+- **libraries**  (list of libraries used by widgets)
+  - chart.js
+  - d3.js
+  - pdf.js
   - ...
