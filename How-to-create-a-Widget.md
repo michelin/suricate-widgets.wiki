@@ -3,7 +3,7 @@ A widget is a folder containing a list of files inside, for more information on 
 # Mandatory Files
 
 ## **Description.yml**
-File used to describe the widget.
+_File used to describe the widget._ <br />
 
 ```yml
 # Example of this file with all the fields
@@ -18,7 +18,7 @@ libraries:
   - timeknots.js
 ```
 
-You'll find below the full list of possible params in this file: 
+You'll find below the full list of possible params in this file:
 
 | Param         | Required | Description |
 | -----         | -------- | ----------- |
@@ -30,10 +30,80 @@ You'll find below the full list of possible params in this file:
 | timeout       | false    | Timeout in seconds on the widget execution (prevent infinity loop for example) |
 | libraries     | false    | A list that contains every external JS libraries that's needed to use your widget <br /> You can also add anothers in the libraries folder at the root of the project |
 
-## **Content.html**<br/>
-This file is used to display the widget on a dashboard.<br/>
+## **Params.yml**
+_This file describe every params needed by your widget_ <br />
 
-It contains the HTML code of the widget.<br/>
+The params will be displayed to the user once the widget has been selected to create its own instance. <br />
+Certain rules must be respected:
+   - Your file should **always** start by **widgetParams:**
+   - Then you have put your params as a yaml list (see an example below)  
+
+```yml
+# This an example on how to set params
+widgetParams:
+  -
+    name: 'SURI_TITLE'
+    description: 'Widget title'
+    type: STRING
+    usageExample: 'Number of job'
+    required: false
+  -
+    name: 'SURI_PERIOD'
+    description: '"Period type" to retrieve data (YEAR,MONTH,WEEK,DAY)'
+    type: COMBO
+    possibleValuesMap:
+      -
+        jsKey: 'YEAR'
+        value: 'YEAR'
+      -
+        jsKey: 'MONTH'
+        value: 'MONTH'
+      -
+        jsKey: 'WEEK'
+        value: 'WEEK'
+      -
+        jsKey: 'DAY'
+        value: 'DAY'
+    required: true
+  -
+    name: 'SURI_NB_PERIOD'
+    description: 'Number of "period type"'
+    type: INTEGER
+    defaultValue: '1'
+    required: true
+  -
+    name: 'SURI_VIEW'
+    description: 'View or sub view url'
+    type: STRING
+    usageExample: 'https://jenkins.com/jenkins/view/SC/view/PCR/ or view/SC'
+    required: false
+  -
+    name: 'SURI_JOB_TYPE'
+    description: 'Job type to filter (All, Generic)'
+    type: COMBO
+    possibleValuesMap:
+      -
+        jsKey: 'All'
+        value: 'All'
+      -
+        jsKey: 'GEN'
+        value: 'Generic'
+    required: true
+```
+
+You'll find below the full list of possible params in this file:
+
+| Param             | Required | Description |
+| ----------------- | -------- | ----------- |
+| name              | true     | The variable name, this variable must start with _SURI__ and it can be used directly in **script.js** and **content.html** files. It hold the value set by the user. |
+| description       | true     | This is the description of the expected value, it will be display has input label to the user |
+| type              | true     | The data type of your param <br /> This is the full list of params (it need to be set in uppercase): <ul><li>**STRING:** Display an Input type string</li> <li>**SECRET:** Display an input type password </li> <li>**BOOLEAN:** Display a checkbox</li> <li>**INTEGER:** Display and input type integer</li> <li>**COMBO:** Display a select</li> <li>**MULTIPLE:** Display a select with checkbox</li> <li>**FILE:** Display file upload field</li> </ul> |
+| possibleValuesMap | false    | It has to be set if the _type_ of your param is **COMBO** or **MULTIPLE**. <br /> This list will be displayed as "Options" in the "Select" <br /> There is two informations to set: <ul><li>**jsKey:** This value used in the _script.js_ file</li> <li>**value:** This the related value displayed to the user</li></ul>|
+
+## **Content.html**<br/>
+_This file is used to display the widget on a dashboard._ <br />
+
+It contains the HTML code of the widget.<br />
 ```html
 <!-- Example of an HTML widget file -->
 <div class="grid-stack-item-content-inner">
