@@ -103,55 +103,8 @@ You'll find below the full list of possible params in this file:
 | defaultValue      | false    | If the param need a default value put if there |
 | usageExample      | false    | An example on how to fill this param |
 | required          | true     | If the param is required |
- 
-## **Content.html**<br/>
-_This file is used to display the widget on a dashboard._ <br />
 
-It contains the HTML code of the widget.<br />
-```html
-<!-- Example of an HTML widget file -->
-<div class="grid-stack-item-content-inner">
-    <h1 class="title">Gitlab users</h1>
-    <h2 class="value">{{currentValue}}</h2>
-    <p class="change-rate">
-        <i class="fa fa-arrow-{{arrow}}"></i><span>{{difference}}</span>
-    </p>
-</div>
-<p class="more-info">#Number of user</p>
-```
-- It's a template so you can define or display conditional content with mustache [(Documentation)](https://mustache.github.io/mustache.5.html)
-- You can use variables : 
-   - Define in the **params.yml file** of the widget 
-   - Define in the **description.yml file** of the related category.
-   - For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
-
-To avoid the html escape of a mustache value, you can used {{{key}}} with three brackets<br/>
-You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
-
-- If you need to use inline Javascript for some treatment you can do it in this file.
-```javascript
-// Example of inline JS
-<script>
-    $(function(){
-        function updateDate() {
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
-            setTimeout(updateDate, 500);
-        }
-        updateDate();
-    });
-</script>
-```
-
-
-
-
-
-
-
-
-
-### **script.js**<br/>
+## **Script.js**<br/>
 The widget script is launched by the backend (not in the browser).<br/>
 Your script must define on top all variables required by the user for your widget
 <u>Documentation</u>
@@ -231,6 +184,56 @@ function run (){
     return JSON.stringify(data);
 }
 ```
+
+
+
+
+
+
+
+
+
+
+### **Content.html**<br/>
+_This file is used to display the widget on a dashboard._ <br />
+
+It contains the HTML code of the widget.<br />
+```html
+<!-- Example of an HTML widget file -->
+<div class="grid-stack-item-content-inner">
+    <h1 class="title">Gitlab users</h1>
+    <h2 class="value">{{currentValue}}</h2>
+    <p class="change-rate">
+        <i class="fa fa-arrow-{{arrow}}"></i><span>{{difference}}</span>
+    </p>
+</div>
+<p class="more-info">#Number of user</p>
+```
+- It's a template so you can define or display conditional content with mustache [(Documentation)](https://mustache.github.io/mustache.5.html)
+- You can use variables : 
+   - Define in the **params.yml file** of the widget 
+   - Define in the **description.yml file** of the related category.
+   - For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
+
+To avoid the html escape of a mustache value, you can used {{{key}}} with three brackets<br/>
+You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
+
+- If you need to use inline Javascript for some treatment you can do it in this file.
+```javascript
+// Example of inline JS
+<script>
+    $(function(){
+        function updateDate() {
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
+            setTimeout(updateDate, 500);
+        }
+        updateDate();
+    });
+</script>
+```
+
+
 
 
 ### **style.css**<br/>
