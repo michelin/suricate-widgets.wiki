@@ -34,6 +34,7 @@ You'll find below the full list of possible params in this file:
 _This file describe every params needed by your widget_ <br />
 
 The params will be displayed to the user once the widget has been selected to create its own instance, and you can use them in the _script.js_ file and _content.html_ file <br />
+
 Certain rules must be respected:
    - Your file should **always** start by **widgetParams:**
    - Then you have put your params as a yaml list (see an example below)  
