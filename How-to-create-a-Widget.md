@@ -208,7 +208,7 @@ _This file used to display the widget style._
 
 :warning: Informations
 * It's a pure CSS style file.
-* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the description.yml of the widget)
+* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the description.yml file of the widget)
 
 ```CSS
 /* Example of a Widget CSS file */
