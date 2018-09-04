@@ -180,10 +180,10 @@ It contains the HTML code of the widget.<br />
 <p class="more-info">#Number of user</p>
 ```
 - It's a template so you can define or display conditional content with mustache [(Documentation)](https://mustache.github.io/mustache.5.html)
-- You can use variables : 
-   - Define in the **params.yml file** of the widget 
-   - Define in the **description.yml file** of the related category.
-   - For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
+* You can use variables : 
+   * Define in the **params.yml file** of the widget 
+   * Define in the **description.yml file** of the related category.
+   * For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
 
 To avoid the html escape of a mustache value, you can used {{{key}}} with three brackets<br/>
 You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
@@ -203,16 +203,29 @@ You can find the [Mustache template engine documentation](http://mustache.github
 </script>
 ```
 
+## **style.css**
+_This file used to display the widget style._
 
+:warning: Informations
+* It's a pure CSS style file.
+* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the description.yml of the widget)
 
+```CSS
+/* Example of a Widget CSS file */
 
-### **style.css**<br/>
-File used to display widget style.<br/>
-it's a pure css style file.<br/>
-All widget syle must be prefixed by ".widget.< technicalname >", the technicalname must be defined in the description.yml.<br/>
-
-
-# Optional Files
+.widget.gituser {
+    background-color:#47bbb3;
+}
+.widget.gituser .title {
+    color: rgba(255, 255, 255, 0.7);
+}
+.widget.gituser .value {
+    color: #fff;
+}
+.widget.gituser .change-rate i {
+    margin-right:4px;
+}
+```
 
 
 
