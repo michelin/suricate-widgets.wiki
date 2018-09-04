@@ -105,40 +105,19 @@ You'll find below the full list of possible params in this file:
 | required          | true     | If the param is required |
 
 ## **Script.js**<br/>
-The widget script is launched by the backend (not in the browser).<br/>
-Your script must define on top all variables required by the user for your widget
-<u>Documentation</u>
-```
-// SURI_XXX::FIELD_LABEL::TYPE::PLACEHOLDER::REQUIRED
-```
-| Varibale | Description |
-| -------- | -------- |
-| SURI_XXX | The variable name, this variable must start with SURI_ and it can be used directly in script.js and content.html files  |
-| FIELD_LABEL | Your field label   |
-| TYPE | Variable type STRING&#124;SECRET&#124;BOOLEAN&#124;INTEGER&#124;FILE&#124;COMBO&#124;MULTIPLE  |
-| DATA | Field data used as placeholder, as list of value when type is COMBO or MULTIPLE 'KEY:VALUE,KEY2:VALUE2,...' or used as file type regex for FILE  |
-| REQUIRED | Indicate if the field is required (REQUIRED by default) REQUIRED&#124;OPTIONAL   |
+_This file will make API requests and manage the process of your widget_
 
-<u>Exemple:</u>
-
-```
-// SURI_TOKEN::Gitlab token used to access to the admin API (Settings > Access token)::SECRET::Gitlab > Settings > access tokens > Generate new
-```
-
-:warning: Information
-* Your script must define a function named **run**
+:warning: Informations
+* This script is launched by the backend (not in the browser)
+* Your script must define a function named **run** (This is the function executed by the backend)
+* Your API calls must be done by invoking **Packages.call()** function
 * In your script all data returned in the function run **must be in JSON**
 * Two variables are injected in the script
-    * SURI_PREVIOUS - it conatains the previous data stored by the last widget execution
-    * SURI_INSTANCE_ID - it contains the id of the widget instance
-    
-In your script, prefer declaring a global account to access to all webservices. Your constant must start with WIDGET_CONFIG_.
-
-<u>Exemple:</u>
+    * **SURI_PREVIOUS:** it contains the previous data stored by the last widget execution
+    * **SURI_INSTANCE_ID** it contains the id of the widget instance
 
 ```javascript
-// SURI_DELAI::Span time to compare widget data in hours::INTEGER::24
-//
+//Example of Javascript file
 function run (){
     // previous data
     var data = JSON.parse(SURI_PREVIOUS);
