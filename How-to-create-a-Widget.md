@@ -98,13 +98,13 @@ You'll find below the full list of possible params in this file:
 | ----------------- | -------- | ----------- |
 | name              | true     | The variable name, this variable must start with _SURI__ and it can be used directly in **script.js** and **content.html** files. It hold the value set by the user. |
 | description       | true     | This is the description of the expected value, it will be display has input label to the user |
-| type              | true     | The data type of your param <br /> This is the full list of params (it need to be set in uppercase): <ul><li>**STRING:** Display an Input type string</li> <li>**SECRET:** Display an input type password </li> <li>**BOOLEAN:** Display a checkbox</li> <li>**INTEGER:** Display and input type integer</li> <li>**COMBO:** Display a select</li> <li>**MULTIPLE:** Display a select with checkbox</li> <li>**FILE:** Display file upload field</li> </ul> |
+| type              | true     | The data type of your param <br /> This is the full list of params (it need to be set in uppercase): <ul><li>**STRING** - Display an Input type string</li> <li>**SECRET** - Display an input type password </li> <li>**BOOLEAN** - Display a checkbox</li> <li>**INTEGER** - Display and input type integer</li> <li>**COMBO** - Display a select</li> <li>**MULTIPLE** - Display a select with checkbox</li> <li>**FILE** - Display file upload field</li></ul> |
 | possibleValuesMap | false    | It has to be set if the _type_ of your param is **COMBO** or **MULTIPLE**. <br />  There is two informations to set: <ul><li>**jsKey** - This value used in the _script.js_ file</li> <li>**value** - This is the related value displayed to the user</li></ul>|
 | defaultValue      | false    | If the param need a default value put if there |
 | usageExample      | false    | An example on how to fill this param |
 | required          | true     | If the param is required |
 
-## **Script.js**<br/>
+## **Script.js**
 _This file will make API requests and manage the process of your widget_
 
 :warning: Informations
@@ -164,16 +164,7 @@ function run (){
 }
 ```
 
-
-
-
-
-
-
-
-
-
-### **Content.html**<br/>
+## **Content.html**
 _This file is used to display the widget on a dashboard._ <br />
 
 It contains the HTML code of the widget.<br />
