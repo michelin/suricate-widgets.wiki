@@ -23,15 +23,15 @@ You'll find below the full list of possible params in this file:
 | Param         | Required | Description |
 | -----         | -------- | ----------- |
 | name          | true     | The widget name display to the user |
-| technicalName | true     | The name as unique key in the backend to indentifie your widget |
+| technicalName | true     | The name as the unique key in the backend to identify your widget |
 | description   | true     | A description of your widget (Utility, Goal, ...) |
 | info          | false    | Tell to the user if they need a particular context to use it |
-| delay         | true     | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget don't need to launch the script.js file. |
+| delay         | true     | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget doesn't need to launch the script.js file. |
 | timeout       | false    | Timeout in seconds on the widget execution (prevent infinity loop for example) |
-| libraries     | false    | A list that contains every external JS libraries that's needed to use your widget <br /> You can also add anothers in the libraries folder at the root of the project |
+| libraries     | false    | A list that contains every external JS libraries that are needed to use your widget <br /> You can also add another in the libraries folder at the root of the project |
 
 ## **Params.yml**
-_This file describe every params needed by your widget_ <br />
+_This file describe every param needed by your widget_ <br />
 
 The params will be displayed to the user once the widget has been selected to create its own instance, and you can use them in the _script.js_ file and _content.html_ file <br />
 
@@ -185,7 +185,7 @@ It contains the HTML code of the widget.<br />
    * Define in the **description.yml file** of the related category.
    * For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
 
-To avoid the html escape of a mustache value, you can used {{{key}}} with three brackets<br/>
+To avoid the HTML escape of a mustache value, you can use {{{key}}} with three brackets<br/>
 You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
 
 - If you need to use inline Javascript for some treatment you can do it in this file.
@@ -208,7 +208,7 @@ _This file used to display the widget style._
 
 :warning: Informations
 * It's a pure CSS style file.
-* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the description.yml file of the widget)
+* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the _description.yml_ file of the widget)
 
 ```CSS
 /* Example of a Widget CSS file */
