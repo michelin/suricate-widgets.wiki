@@ -36,8 +36,8 @@ _This file describe every params needed by your widget_ <br />
 The params will be displayed to the user once the widget has been selected to create its own instance, and you can use them in the _script.js_ file and _content.html_ file <br />
 
 Certain rules must be respected:
-   - Your file should **always** start by **widgetParams:**
-   - Then you have put your params as a yaml list (see an example below)  
+   * Your file should **always** start by **widgetParams:**
+   * Then you have put your params as a yaml list (see an example below)  
 
 ```yml
 # This an example on how to set params
@@ -99,7 +99,7 @@ You'll find below the full list of possible params in this file:
 | name              | true     | The variable name, this variable must start with _SURI__ and it can be used directly in **script.js** and **content.html** files. It hold the value set by the user. |
 | description       | true     | This is the description of the expected value, it will be display has input label to the user |
 | type              | true     | The data type of your param <br /> This is the full list of params (it need to be set in uppercase): <ul><li>**STRING:** Display an Input type string</li> <li>**SECRET:** Display an input type password </li> <li>**BOOLEAN:** Display a checkbox</li> <li>**INTEGER:** Display and input type integer</li> <li>**COMBO:** Display a select</li> <li>**MULTIPLE:** Display a select with checkbox</li> <li>**FILE:** Display file upload field</li> </ul> |
-| possibleValuesMap | false    | It has to be set if the _type_ of your param is **COMBO** or **MULTIPLE**. <br />  There is two informations to set: <ul><li>**jsKey:** This value used in the _script.js_ file</li> <li>**value:** This is the related value displayed to the user</li></ul>|
+| possibleValuesMap | false    | It has to be set if the _type_ of your param is **COMBO** or **MULTIPLE**. <br />  There is two informations to set: <ul><li>**jsKey** - This value used in the _script.js_ file</li> <li>**value** - This is the related value displayed to the user</li></ul>|
 | defaultValue      | false    | If the param need a default value put if there |
 | usageExample      | false    | An example on how to fill this param |
 | required          | true     | If the param is required |
@@ -113,8 +113,8 @@ _This file will make API requests and manage the process of your widget_
 * Your API calls must be done by invoking **Packages.call()** function
 * In your script all data returned in the function run **must be in JSON**
 * Two variables are injected in the script
-    * **SURI_PREVIOUS:** it contains the previous data stored by the last widget execution
-    * **SURI_INSTANCE_ID** it contains the id of the widget instance
+    * **SURI_PREVIOUS** - it contains the previous data stored by the last widget execution
+    * **SURI_INSTANCE_ID** - it contains the id of the widget instance
 
 ```javascript
 //Example of Javascript file
