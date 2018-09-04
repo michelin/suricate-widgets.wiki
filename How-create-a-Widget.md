@@ -1,6 +1,35 @@
 A widget is a folder containing a list of files inside, for more information on the widgets folder structure you can read our [dedicated topic](https://github.com/suricate-io/widgets/wiki/Repository-architecture). 
 
 # Mandatory Files
+
+## **description.yml**
+File used to describe the widget.
+
+```yml
+# Example of this file with all the fields
+name: Gitlab Users
+technicalName: gituser
+description: Widget used to display the current number of user in gitlab
+info: This is a warning message
+delay: 300
+timeout: 60
+libraries:
+  - d3.js
+  - timeknots.js
+```
+
+You'll find below the full list of possible params in this file: 
+
+| Param         | Required ? | Description |
+| -----         | ---------- | ----------- |
+| name          | true       | The widget name display to the user |
+| technicalName | true       | The name as unique key in the backend to indentifie your widget |
+| description   | true       | A description of your widget (Utility, Goal, ...) |
+| info          | false      | Tell to the user if they need a particular context to use it |
+| delay         | true       | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget don't need to launch the script.js file. |
+| timeout       | false      | Timeout in seconds on the widget execution (prevent infinity loop for example) |
+| libraries     | false      | A list that contains every external JS libraries that's needed to use your widget <br /> You can also add anothers in the libraries folder at the root of the project |
+
 ## **Content.html**<br/>
 This file is used to display the widget on a dashboard.<br/>
 
@@ -47,25 +76,6 @@ You can find the [Mustache template engine documentation](http://mustache.github
 
 
 
-### **description.yml**<br/>
-File used to describe the widget.
-
-```yml
-# Example of this file with all the fields
-name: Gitlab Users 
-description: Widget used to display the current number of user in gitlab
-technicalName: gituser
-delay: 300
-timeout: 60
-libraries:
-  - d3.js
-  - timeknots.js
-```
-All these fields are required (except libraries).<br/>
-The delay field is the time between two updates for your widget (in seconds). When the delay is -1 the widget is never launched.
-
-You can also add a field called 'info' to display a warning message on the interface.<br/>
-The field 'timeout' is also available to override the default widget timeout (in seconds). 
 
 ### **script.js**<br/>
 The widget script is launched by the backend (not in the browser).<br/>
