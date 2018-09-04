@@ -2,7 +2,7 @@ A widget is a folder containing a list of files inside, for more information on 
 
 # Mandatory Files
 
-## **description.yml**
+## **Description.yml**
 File used to describe the widget.
 
 ```yml
@@ -20,15 +20,15 @@ libraries:
 
 You'll find below the full list of possible params in this file: 
 
-| Param         | Required ? | Description |
-| -----         | ---------- | ----------- |
-| name          | true       | The widget name display to the user |
-| technicalName | true       | The name as unique key in the backend to indentifie your widget |
-| description   | true       | A description of your widget (Utility, Goal, ...) |
-| info          | false      | Tell to the user if they need a particular context to use it |
-| delay         | true       | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget don't need to launch the script.js file. |
-| timeout       | false      | Timeout in seconds on the widget execution (prevent infinity loop for example) |
-| libraries     | false      | A list that contains every external JS libraries that's needed to use your widget <br /> You can also add anothers in the libraries folder at the root of the project |
+| Param         | Required | Description |
+| -----         | -------- | ----------- |
+| name          | true     | The widget name display to the user |
+| technicalName | true     | The name as unique key in the backend to indentifie your widget |
+| description   | true     | A description of your widget (Utility, Goal, ...) |
+| info          | false    | Tell to the user if they need a particular context to use it |
+| delay         | true     | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget don't need to launch the script.js file. |
+| timeout       | false    | Timeout in seconds on the widget execution (prevent infinity loop for example) |
+| libraries     | false    | A list that contains every external JS libraries that's needed to use your widget <br /> You can also add anothers in the libraries folder at the root of the project |
 
 ## **Content.html**<br/>
 This file is used to display the widget on a dashboard.<br/>
