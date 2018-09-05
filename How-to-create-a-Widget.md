@@ -3,6 +3,7 @@ A widget is a folder containing a list of files inside, for more information on 
 # Mandatory Files
 
 ## **Description.yml**
+
 _File used to describe the widget._ <br />
 
 ```yml
@@ -31,6 +32,7 @@ You'll find below the full list of possible params in this file:
 | libraries     | false    | A list that contains every external JS libraries that are needed to use your widget <br /> You can also add another in the libraries folder at the root of the project |
 
 ## **Params.yml**
+
 _This file describe every param needed by your widget_ <br />
 
 The params will be displayed to the user once the widget has been selected to create its own instance, and you can use them in the _script.js_ file and _content.html_ file <br />
@@ -105,6 +107,7 @@ You'll find below the full list of possible params in this file:
 | required          | true     | If the param is required |
 
 ## **Script.js**
+
 _This file will make API requests and manage the process of your widget_
 
 :warning: Informations
@@ -165,6 +168,7 @@ function run (){
 ```
 
 ## **Content.html**
+
 _This file is used to display the widget on a dashboard._ <br />
 
 It contains the HTML code of the widget.<br />
@@ -204,6 +208,7 @@ You can find the [Mustache template engine documentation](http://mustache.github
 ```
 
 ## **Style.css**
+
 _This file used to display the widget style._
 
 :warning: Informations
@@ -228,6 +233,7 @@ _This file used to display the widget style._
 ```
 
 ## Icon.png
+
 _This is an image that represents the design of your widget_
 
 
