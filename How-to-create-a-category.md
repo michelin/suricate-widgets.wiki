@@ -26,7 +26,7 @@ You'll find below the full list of possible params in this file:
 | -------------- | -------- | ----------- |
 | name           | true     | The category name display to the user |
 | technicalName  | true     | The name as the unique key in the backend to identify your widget |
-| configurations | false    | Contains the list of needed configurations for the widgets of this category. <br /> The elements of the list must declare the following variables: <ul><li>**key** - This is the variable used in the widget files (script.js and content.html). The key name **must start by WIDGET_CONFIG_** </li> <li>**dataType** - The type of this variable, you can use any of these types <ul><li>INTEGER</li> <li>STRING</li> <li>PASSWORD</li></ul> </li></ul>|
+| configurations | false    | Contains the list of needed configurations for the widgets of this category. <br /><br /> The elements of the list must declare the following variables: <ul><li>**key** - This is the variable used in the widget files (script.js and content.html). The key name **must start by WIDGET_CONFIG_** </li> <li>**dataType** - The type of this variable, you can use any of these types <ul><li>INTEGER</li> <li>STRING</li> <li>PASSWORD</li></ul> </li></ul>|
 
 ## Icon.png
 
