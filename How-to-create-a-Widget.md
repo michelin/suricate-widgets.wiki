@@ -203,7 +203,7 @@ You can find the [Mustache template engine documentation](http://mustache.github
 </script>
 ```
 
-## **style.css**
+## **Style.css**
 _This file used to display the widget style._
 
 :warning: Informations
@@ -226,6 +226,9 @@ _This file used to display the widget style._
     margin-right:4px;
 }
 ```
+
+## Icon.png
+_This is an image that represents the design of your widget_
 
 
 
