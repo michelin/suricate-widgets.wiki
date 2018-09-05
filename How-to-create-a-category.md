@@ -36,4 +36,4 @@ _An image that represent this category_
 
 _Folder that hold all the related widgets_
 
-For more informations on the creation of widget take a look to our [related topic](https://github.com/suricate-io/widgets/wiki/How-to-create-a-Widget)
+For more information on the widget creation take a look to our [related topic](https://github.com/suricate-io/widgets/wiki/How-to-create-a-Widget)
