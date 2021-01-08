@@ -1,8 +1,10 @@
-⚡️ **Welcome to the suricate widget wiki!** ⚡️
+# ⚡️ Welcome to the Suricate widgets wiki ⚡️
 
-You'll find informations here about :
+![Suricate dashboard](media/dashboard.png)
+
+In this documentation we describe how to create new widgets for the Suricate application.
 
 ### 🔧 Technical
-* [Repository architecture](https://github.com/suricate-io/widgets/wiki/Repository-architecture)
+* [[Widgets repository architecture]] - describe how a widgets repository is organised.
 * [How to create a category](https://github.com/suricate-io/widgets/wiki/How-to-create-a-category)
 * [How to create a widget](https://github.com/suricate-io/widgets/wiki/How-to-create-a-Widget)
