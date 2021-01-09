@@ -8,5 +8,5 @@ In this documentation we describe how to create new widgets for the Suricate app
 * [[Widgets repository architecture]] - describe how a widgets repository is organised.
 
 ### 🏃 Getting started
-* [[Create a category]] - create a category gathering multiple widgets.
+* [[Create a widget category]] - create a category gathering multiple widgets.
 * [[Create a widget]] - create a widget and add it to your Suricate dashboard.
