@@ -7,9 +7,9 @@ A widget **category** is a folder containing:
 
 For more information, check the [widgets repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture).
 
-## Description.yml
+## 📄 Description.yml
 
-This file describes the category and contains the associated variables
+This file describes the category and contains the associated parameters.
 
 ```yml
 name: Jenkins
