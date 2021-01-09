@@ -1,6 +1,6 @@
 ## 🚁 Overview
 
-A widget **category** is a folder containing : 
+A widget **category** is a folder containing: 
 * A "description.yml" file which describes the category
 * A "icon.png" file to associate an icon to the category in Suricate
 * A folder which contains all the widgets related to this category
@@ -9,10 +9,9 @@ For more information, check the [widgets repository architecture page](https://g
 
 ## Description.yml
 
-_This file describe the category and contains the associated variables_
+This file describes the category and contains the associated variables
 
 ```yml
-# Example of the file
 name: Jenkins
 technicalName: jenkins
 configurations:
@@ -27,13 +26,13 @@ configurations:
     dataType: STRING
 ```
 
-You'll find below the full list of possible params in this file:
+You'll find below the full list of possible parameters to set in this file:
 
 | Param          | Required | Description |
 | -------------- | -------- | ----------- |
-| name           | true     | The category name display to the user |
-| technicalName  | true     | The name as the unique key in the backend to identify your widget |
-| configurations | false    | Contains the list of needed configurations for the widgets of this category. <br /><br /> The elements of the list must declare the following variables: <ul><li>**key** - This is the variable used in the widget files (script.js and content.html). The key name **must start by WIDGET_CONFIG_** </li> <li>**dataType** - The type of this variable, you can use any of these types <ul><li>INTEGER</li> <li>STRING</li> <li>PASSWORD</li></ul> </li></ul>|
+| name           | true     | The name of the category to display in Suricate. |
+| technicalName  | true     | The primary key of the widget. Used by the Back-End to uniquely identify a widget. |
+| configurations | false    | Some parameters associated with the category. All the widgets of the category will share these parameters. The values have to be defined directly from the _Configuration_ tab in the Suricate application. <br/><br/> The parameters must declare the following properties: <ul><li>**key** - _The name of the parameter used by the widget. It must start by WIDGET_CONFIG._</li> <li>**dataType** - _The type of the parameter. It must be one of these types (INTEGER, STRING, PASSWORD)._|
 
 ## Icon.png
 
