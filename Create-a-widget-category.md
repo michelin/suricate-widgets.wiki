@@ -1,4 +1,11 @@
-A Category is a folder with files that describe this category, and with a folder that contains every widget related to it, for more information, you can take a look to our [topic](https://github.com/suricate-io/widgets/wiki/Repository-architecture) related to the project architecture
+## 🚁 Overview
+
+A widget **category** is a folder containing : 
+* A "description.yml" file which describes the category
+* A "icon.png" file to associate an icon to the category in Suricate
+* A folder which contains all the widgets related to this category
+
+For more information, check the [widget repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture) 👊
 
 ## Description.yml
 
