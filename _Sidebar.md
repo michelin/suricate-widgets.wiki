@@ -1,5 +1,5 @@
 [[Home]]
 
-**Getting started**
+**Overview**
 
 1. [[Widgets repository architecture]]
