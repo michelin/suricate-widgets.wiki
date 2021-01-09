@@ -3,3 +3,7 @@
 **Overview**
 
 1. [[Widgets repository architecture]]
+
+**Getting started**
+
+1. [[Create a widget category]]
