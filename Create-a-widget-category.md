@@ -34,9 +34,9 @@ You'll find below the full list of possible parameters to set in this file:
 | technicalName  | true     | The primary key of the widget. Used by the Back-End to uniquely identify a widget. |
 | configurations | false    | Some parameters associated with the category. All the widgets of the category will share these parameters. The values have to be defined directly from the _Configuration_ tab in the Suricate application. <br/><br/> The parameters must declare the following properties: <ul><li>**key** - _The name of the parameter used by the widget. It must start by WIDGET_CONFIG._</li> <li>**dataType** - _The type of the parameter. It must be one of these types (NUMBER, TEXT, PASSWORD)._|
 
-## Icon.png
+## ♐ Icon.png
 
-_An image that represent this category_
+An icon to be associated with the category. The icon will be displayed in the Suricate application.
 
 ## Widgets folder
 
