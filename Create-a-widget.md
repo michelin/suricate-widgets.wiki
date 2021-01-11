@@ -10,6 +10,58 @@ A widget is a folder containing:
 
 For more information, check the [widgets repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture).
 
+## 📄 **Content.html**
+
+This file displays the widget on Suricate dashboards and give the tile aspect to the widget. It contains the HTML code of the widget.
+
+```html
+<a href="{{WIDGET_CONFIG_JIRA_URL}}/jra/issues/?jql={{SURI_JQL_ALL}}" class="link" target="_blank">
+    <div class="grid-stack-item-content-inner">
+        <h1 class="title">{{SURI_TITLE}}</h1>
+        <input type="text" value="{{value}}" class="dial" data-min="0" data-max="100" data-displayInput=true data-angleOffset=-125 data-angleArc=250 data-inputColor="rgb(255, 255, 255)" data-readOnly=true data-bgcolor="rgba(0, 0, 0,0.55)" data-fgcolor="rgb(255, 255, 255)"/>
+    </div>
+    {{#displayCount}}
+	<br>
+	<p class="more-info">Jira Nb : {{valueCountSelect}} / {{valueCountAll}}</p>
+    {{/displayCount}}
+
+    <script>
+        $(function(){
+            $(".widget-{{SURI_INSTANCE_ID}} .dial").knob({
+                'format' : function (value) {return value+'%';}
+            });
+        });
+    </script>
+</a>
+```
+
+This file is a template that will be compiled with [Mustache](https://mustache.github.io/mustache.5.html) so feel free to use the provided directives to: 
+* Display data computed by the Back-End from the "script.js" file
+* Display parameters from the "params.yml" file or the "description.yml" file of the related category
+* Display conditional content
+
+Note: The variable **SURI_INSTANCE_ID** is available. This a unique ID that identifies the widget instanciation on a dashboard. So, if you need to select the widget to use it in JavaScript or CSS, you can use the selector **.widget-{{SURI_INSTANCE_ID}}**.
+
+As in the example above, it is possible to add custom JavaScript or calls to JavaScript libraries for some additional treatments.
+
+```javascript
+<script>
+    $(function(){
+        function updateDate() {
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
+            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
+            setTimeout(updateDate, 500);
+        }
+        updateDate();
+    });
+</script>
+```
+
+
+
+
+
+
 ## **Description.yml**
 
 _File used to describe the widget._ <br />
@@ -173,46 +225,6 @@ function run (){
 
     return JSON.stringify(data);
 }
-```
-
-## **Content.html**
-
-_This file is used to display the widget on a dashboard._ <br />
-
-It contains the HTML code of the widget.<br />
-```html
-<!-- Example of an HTML widget file -->
-<div class="grid-stack-item-content-inner">
-    <h1 class="title">Gitlab users</h1>
-    <h2 class="value">{{currentValue}}</h2>
-    <p class="change-rate">
-        <i class="fa fa-arrow-{{arrow}}"></i><span>{{difference}}</span>
-    </p>
-</div>
-<p class="more-info">#Number of user</p>
-```
-- It's a template so you can define or display conditional content with mustache [(Documentation)](https://mustache.github.io/mustache.5.html)
-* You can use variables : 
-   * Define in the **params.yml file** of the widget 
-   * Define in the **description.yml file** of the related category.
-   * For every widgets the variable **SURI_INSTANCE_ID** is also available, this a unique id that identify this widget instanciation in the dashboard page.  So if you need to select this widget on an inline JS or CSS you can use the css selector class **.widget-{{SURI_INSTANCE_ID}}** .
-
-To avoid the HTML escape of a mustache value, you can use {{{key}}} with three brackets<br/>
-You can find the [Mustache template engine documentation](http://mustache.github.io/mustache.5.html) to use more tags type.
-
-- If you need to use inline Javascript for some treatment you can do it in this file.
-```javascript
-// Example of inline JS
-<script>
-    $(function(){
-        function updateDate() {
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
-            setTimeout(updateDate, 500);
-        }
-        updateDate();
-    });
-</script>
 ```
 
 ## **Style.css**
