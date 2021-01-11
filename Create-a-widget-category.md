@@ -2,7 +2,7 @@
 
 A widget **category** is a folder containing: 
 * A "description.yml" file which describes the category
-* A "icon.png" file to associate an icon to the category in Suricate
+* A "icon.png" file to associate an icon to the category in the Suricate application
 * A folder which contains all the widgets related to this category
 
 For more information, check the [widgets repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture).
@@ -38,8 +38,8 @@ You'll find below the full list of possible parameters to set in this file:
 
 An icon to be associated with the category. The icon will be displayed in the Suricate application.
 
-## Widgets folder
+## 📁 Widgets
 
-_Folder that hold all the related widgets_
+The folder containing all the widgets linked with the category.
 
-For more information on the widget creation take a look to our [related topic](https://github.com/suricate-io/widgets/wiki/How-to-create-a-Widget)
+For more information about the widget creation, take a look at [the dedicated page](https://github.com/suricate-io/widgets/wiki/Create-a-widget).
