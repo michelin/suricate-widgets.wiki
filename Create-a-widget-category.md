@@ -17,13 +17,13 @@ technicalName: jenkins
 configurations:
   -
     key: 'WIDGET_CONFIG_JENKINS_USER'
-    dataType: STRING
+    dataType: TEXT
   -
     key: 'WIDGET_CONFIG_JENKINS_PASSWORD'
     dataType: PASSWORD
   -
     key: 'WIDGET_CONFIG_JENKINS_URL'
-    dataType: STRING
+    dataType: TEXT
 ```
 
 You'll find below the full list of possible parameters to set in this file:
