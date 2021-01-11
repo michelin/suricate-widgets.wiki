@@ -1,6 +1,14 @@
-A widget is a folder containing a list of files inside, for more information on the widgets folder structure you can read our [dedicated topic](https://github.com/suricate-io/widgets/wiki/Repository-architecture). 
+## 🚁 Overview
 
-# Mandatory Files
+A widget is a folder containing: 
+* A "content.html" file that displays the widget in a pretty format. This is the tile that will be displayed in the Suricate dashboards
+* A "description.yml" file that describes the widget
+* A "image.png" file to associate an image to the widget in the Suricate application
+* A "params.yml" file that describes the parameters of the widget
+* A "script.js" file that contains the business logic of the widget in JavaScript
+* A "style.css" file that contains the CSS style of the widget to apply to the HTML
+
+For more information, check the [widgets repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture).
 
 ## **Description.yml**
 
