@@ -84,18 +84,21 @@ You'll find below the full list of possible params in this file:
 | timeout       | false    | Timeout duration (in seconds) for the widget execution. Force the stop of the widget if it exceeds this duration. |
 | libraries     | false    | A list that contains the names of all the external JavaScript libraries that are required by the widget. <br /> The libraries have to be manually imported into _libraries_ folder at the root of the widget repository. |
 
-## **Params.yml**
+## ♐ Image.png
 
-_This file describe every param needed by your widget_ <br />
+An image to be associated with the widget. The image will be displayed in the Suricate application.
 
-The params will be displayed to the user once the widget has been selected to create its own instance, and you can use them in the _script.js_ file and _content.html_ file <br />
+## 📄 **Params.yml**
 
-Certain rules must be respected:
-   * Your file should **always** start by **widgetParams:**
-   * Then you have put your params as a yaml list (see an example below)  
+This file describes the parameters of the widget.
+
+The parameters are displayed in the Suricate application when the user selects the widget to add it to a dashboard. The user can set values to the parameters directly from the application. Then, the parameters can be used in the _script.js_ file or the _content.html_ file.
+
+Some rules have to be respected:
+* The file should always start with the "**widgetParams:**" keyword
+* The parameters have to be described after this keyword as a YAML list format 
 
 ```yml
-# This an example on how to set params
 widgetParams:
   -
     name: 'SURI_TITLE'
@@ -244,10 +247,4 @@ _This file used to display the widget style._
     margin-right:4px;
 }
 ```
-
-## Icon.png
-
-_This is an image that represents the design of your widget_
-
-
 
