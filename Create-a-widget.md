@@ -103,64 +103,41 @@ widgetParams:
   -
     name: 'SURI_TITLE'
     description: 'Widget title'
-    type: STRING
-    usageExample: 'Number of job'
-    required: false
-  -
-    name: 'SURI_PERIOD'
-    description: '"Period type" to retrieve data (YEAR,MONTH,WEEK,DAY)'
-    type: COMBO
-    possibleValuesMap:
-      -
-        jsKey: 'YEAR'
-        value: 'YEAR'
-      -
-        jsKey: 'MONTH'
-        value: 'MONTH'
-      -
-        jsKey: 'WEEK'
-        value: 'WEEK'
-      -
-        jsKey: 'DAY'
-        value: 'DAY'
+    type: TEXT
+    usageExample: 'My title'
     required: true
   -
-    name: 'SURI_NB_PERIOD'
-    description: 'Number of "period type"'
-    type: INTEGER
-    defaultValue: '1'
-    required: true
-  -
-    name: 'SURI_VIEW'
-    description: 'View or sub view url'
-    type: STRING
-    usageExample: 'https://jenkins.com/jenkins/view/SC/view/PCR/ or view/SC'
-    required: false
-  -
-    name: 'SURI_JOB_TYPE'
-    description: 'Job type to filter (All, Generic)'
+    name: 'SURI_COMBO'
+    description: 'This is a combo box'
     type: COMBO
+    defaultValue: 'key1'
     possibleValuesMap:
       -
-        jsKey: 'All'
-        value: 'All'
+        jsKey: 'key1'
+        value: 'value1'
       -
-        jsKey: 'GEN'
-        value: 'Generic'
+        jsKey: 'key2'
+        value: 'value2'
+    required: true
+  -
+    name: 'SURI_NUMBER'
+    description: 'This is a number'
+    type: NUMBER
+    defaultValue: '15'
     required: true
 ```
 
-You'll find below the full list of possible params in this file:
+Here is the full list of available parameters for the _params.yml_ file:
 
 | Param             | Required | Description |
 | ----------------- | -------- | ----------- |
-| name              | true     | The variable name, this variable must start with _SURI__ and it can be used directly in **script.js** and **content.html** files. It hold the value set by the user. |
-| description       | true     | This is the description of the expected value, it will be display has input label to the user |
-| type              | true     | The data type of your param <br /> This is the full list of params (it need to be set in uppercase): <ul><li>**STRING** - Display an Input type string</li> <li>**SECRET** - Display an input type password </li> <li>**BOOLEAN** - Display a checkbox</li> <li>**INTEGER** - Display and input type integer</li> <li>**COMBO** - Display a select</li> <li>**MULTIPLE** - Display a select with checkbox</li> <li>**FILE** - Display file upload field</li></ul> |
-| possibleValuesMap | false    | It has to be set if the _type_ of your param is **COMBO** or **MULTIPLE**. <br />  There is two informations to set: <ul><li>**jsKey** - This value used in the _script.js_ file</li> <li>**value** - This is the related value displayed to the user</li></ul>|
-| defaultValue      | false    | If the param need a default value put if there |
-| usageExample      | false    | An example on how to fill this param |
-| required          | true     | If the param is required |
+| name              | true     | The name of the variable. It has to start with the keyword "_SURI__". Then the variable can be used in the _script.js_ file and the _content.html_ file. It will hold the value set by the user in the Suricate application. |
+| description       | true     | The description of the parameter. Describe the expected value. It will be display as an input label to the user. |
+| type              | true     | The data type of the parameter. <br /> Here is the full list of available types to define in uppercase: <ul><li>**TEXT** - display a text input</li> <li>**SECRET** - display a password input</li> <li>**BOOLEAN** - display a check box</li> <li>**NUMBER** - display a number input</li> <li>**COMBO** - display a combo box</li> <li>**MULTIPLE** - display a combo box with check boxes</li> <li>**FILE** - display a file upload input</li></ul> |
+| possibleValuesMap | false    | Contains the possible values of a combo box. This has to be set if the type of the parameter is **COMBO** or **MULTIPLE**. <br />  There are two information to set: <ul><li>**jsKey** - The key of the option, especially to use it in the _script.js_ file</li> <li>**value** - The related value displayed to the user in the Suricate application</li></ul>|
+| defaultValue      | false    | The default value to set to the parameter. It will be displayed in the input by default in the Suricate application |
+| usageExample      | false    | An example of how to fill the parameter |
+| required          | true     | Define if the parameter is required or not |
 
 ## **Script.js**
 
