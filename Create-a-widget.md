@@ -44,19 +44,6 @@ Note: The variable **SURI_INSTANCE_ID** is available. This a unique ID that iden
 
 As in the example above, it is possible to add custom JavaScript or calls to JavaScript libraries for some additional treatments.
 
-```javascript
-<script>
-    $(function(){
-        function updateDate() {
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .date").html(moment().locale(navigator.language || navigator.userLanguage).format('DD MMMM YYYY'));
-            $(".clock.widget-{{SURI_INSTANCE_ID}} .time").html(moment().format('HH:mm:ss'));
-            setTimeout(updateDate, 500);
-        }
-        updateDate();
-    });
-</script>
-```
-
 ## 📄 **Description.yml**
 
 This file describes the information about the widget.
