@@ -57,39 +57,32 @@ As in the example above, it is possible to add custom JavaScript or calls to Jav
 </script>
 ```
 
+## 📄 **Description.yml**
 
-
-
-
-
-## **Description.yml**
-
-_File used to describe the widget._ <br />
+This file describes the information about the widget.
 
 ```yml
-# Example of this file with all the fields
-name: Gitlab Users
-technicalName: gituser
-description: Widget used to display the current number of user in gitlab
-info: This is a warning message
-delay: 300
+name: Progression
+description: Widget used to display the release progression from Jira. Count the number of closed Jiras against the total amount of Jiras.
+info: To use this widget, you must first add the jira user 'mt_dev' as viewer of your project
+technicalName: jirameter
+delay: 500
 timeout: 60
 libraries:
-  - d3.js
-  - timeknots.js
+  - knob.js
 ```
 
 You'll find below the full list of possible params in this file:
 
 | Param         | Required | Description |
 | -----         | -------- | ----------- |
-| name          | true     | The widget name display to the user |
-| technicalName | true     | The name as the unique key in the backend to identify your widget |
-| description   | true     | A description of your widget (Utility, Goal, ...) |
-| info          | false    | Tell to the user if they need a particular context to use it |
-| delay         | true     | This is the time (in seconds) between two updates of your widget (in seconds). <br /> You also have the possibility to set it at -1 if the widget doesn't need to launch the script.js file. |
-| timeout       | false    | Timeout in seconds on the widget execution (prevent infinity loop for example) |
-| libraries     | false    | A list that contains every external JS libraries that are needed to use your widget <br /> You can also add another in the libraries folder at the root of the project |
+| name          | true     | The name of the widget to display in Suricate. |
+| technicalName | true     | The primary key of the widget. Used by the Back-End to uniquely identify a widget. |
+| description   | true     | A short description about the widget. What it does ? |
+| info          | false    | Usage information about the widget. What the user have to manually do so the widget can work. |
+| delay         | true     | Duration (in seconds) between each update of the widget. <br /> Can be set to -1 if the widget does not need to start the _script.js_ file. |
+| timeout       | false    | Timeout duration (in seconds) for the widget execution. Force the stop of the widget if it exceeds this duration. |
+| libraries     | false    | A list that contains the names of all the external JavaScript libraries that are required by the widget. <br /> The libraries have to be manually imported into _libraries_ folder at the root of the widget repository. |
 
 ## **Params.yml**
 
