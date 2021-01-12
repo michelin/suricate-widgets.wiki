@@ -173,7 +173,7 @@ This file is used to add CSS style to the widget.
 
 Usage information:
 * It is a pure CSS style file.
-* All the classes have to be prefixed by **".widget.<technicalname>"**. The technical name is the one defined in the _description.yml_ file of the widget.
+* All the classes have to be prefixed by `.widget.<technicalname>`. The technical name is the one defined in the _description.yml_ file of the widget.
 
 ```CSS
 .widget.jirameter {
