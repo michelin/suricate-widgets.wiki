@@ -107,24 +107,23 @@ widgetParams:
     usageExample: 'My title'
     required: true
   -
-    name: 'SURI_COMBO'
-    description: 'This is a combo box'
-    type: COMBO
-    defaultValue: 'key1'
-    possibleValuesMap:
-      -
-        jsKey: 'key1'
-        value: 'value1'
-      -
-        jsKey: 'key2'
-        value: 'value2'
+    name: 'SURI_JQL_ALL'
+    description: 'Jira JQL query to count all issues'
+    type: TEXT
+    usageExample: 'fixVersion = "XXX 1.1" AND project = XXXX'
     required: true
   -
-    name: 'SURI_NUMBER'
-    description: 'This is a number'
-    type: NUMBER
-    defaultValue: '15'
+    name: 'SURI_JQL_CLOSED'
+    description: 'Jira JQL query to count all closed issues'
+    type: TEXT
+    usageExample: 'fixVersion = "XXX 1.1" AND project = XXXX and status in (Closed, Done, "Done Done")'
     required: true
+  -
+    name: 'SURI_DISPLAY_COUNT'
+    description: 'Display amount of data on the widget'
+    type: BOOLEAN
+    defaultValue: false
+    required: false
 ```
 
 Here is the full list of available parameters for the _params.yml_ file:
@@ -139,62 +138,43 @@ Here is the full list of available parameters for the _params.yml_ file:
 | usageExample      | false    | An example of how to fill the parameter |
 | required          | true     | Define if the parameter is required or not |
 
-## **Script.js**
+## 📜 **Script.js**
 
-_This file will make API requests and manage the process of your widget_
+This file is the core of the widget. It contains the business process of the widget and defines what the widget do. Most of the time, it will submit requests to REST APIs and process the retrieved data to send to the Front-End.
 
-:warning: Informations
-* This script is launched by the backend (not in the browser)
-* Your script must define a function named **run** (This is the function executed by the backend)
-* Your API calls must be done by invoking **Packages.call()** function
-* In your script all data returned in the function run **must be in JSON**
-* Two variables are injected in the script
-    * **SURI_PREVIOUS** - it contains the previous data stored by the last widget execution
-    * **SURI_INSTANCE_ID** - it contains the id of the widget instance
+How does the script work ?
+* It is executed by the Spring Boot Back-End with [Nashorn](https://en.wikipedia.org/wiki/Nashorn_(JavaScript_engine)).
+* It has to define a function named _run_. This is the function executed by the Back-End.
+* The calls to the REST APIs have to be done by invoking **Packages.call()**. It will invoke the [_call_ method](https://github.com/suricate-io/suricate/blob/dev/src/main/java/io/suricate/monitoring/services/nashorn/script/NashornWidgetScript.java) defined in Java and submit the request to the REST API with the _okhttp_ library. This method accepts multiples parameters:
+    * **url** - the URL of the endpoint to call.
+    * **headerName** - the name of a header to add. Can be used for example to add an _Authorization_ header.
+    * **headerValue** - the value to set to the added header.
+    * **returnHeader** - the name of the header that we want the value to be returned. Can be null.
+* All the data returned by the _run_ function have to be stringified in a JSON format.
+* Two variables are injected in the script:
+    * **SURI_PREVIOUS** - contains the previous data computed by the last execution of the widget
+    * **SURI_INSTANCE_ID** - contains the ID of the widget instance
 
 ```javascript
-//Example of Javascript file
 function run (){
-    // previous data
-    var data = JSON.parse(SURI_PREVIOUS);
-    var number = Packages.call("https://gitlab.com/api/v4/users", "PRIVATE-TOKEN", WIDGET_CONFIG_GITLAB_TOKEN, "x-total");
-    if (number == null) {
-        if (data.currentValue == null){
-            return data;
-        }
-        number = data.currentValue;
+    var data = {};
+    var jsonResponseAll = Packages.call(WIDGET_CONFIG_JIRA_URL + "/jra/rest/api/2/search?jql="+encodeURIComponent(SURI_JQL_ALL)+"&maxResults=0", "Authorization", "Basic "+Packages.btoa(WIDGET_CONFIG_JIRA_USER+":"+WIDGET_CONFIG_JIRA_PASSWORD), null);
+    if (jsonResponseAll == null) {
+        return null;
+    }
+    var jsonResponseClosed = Packages.call(WIDGET_CONFIG_JIRA_URL + "/jra/rest/api/2/search?jql="+encodeURIComponent(SURI_JQL_CLOSED)+"&maxResults=0", "Authorization", "Basic "+Packages.btoa(WIDGET_CONFIG_JIRA_USER+":"+WIDGET_CONFIG_JIRA_PASSWORD), null);
+    if (jsonResponseClosed == null) {
+        return null;
     }
 
-    if (data.old == undefined) {
-        data.old = [];
-    }
+    var jsonObjectClosed = JSON.parse(jsonResponseClosed);
+    var jsonObjectAll = JSON.parse(jsonResponseAll);
+    var value = (jsonObjectClosed.total * 100) / jsonObjectAll.total;
 
-    if (data.old.length != 0){
-        if (data.old[0].time < new Date().getTime() - SURI_DELAI * 3600000) {
-            data.old.shift();
-        }
-    }
-
-    var value = {};
-    value.data = data.currentValue;
-    if (isNaN(value.data)){
-        value.data = number;
-    }
-    value.time = new Date().getTime();
-    data.old.push(value);
-
-    data.currentValue = number;
-    var diff = (((number - data.old[0].data) * 100) / data.old[0].data);
-    if (isNaN(diff)){
-        diff = 0;
-    }
-
-    if (data.currentValue ==null){
-        data.old.shift();
-    }
-
-    data.difference =  diff.toFixed(1) + "%";
-    data.arrow = diff == 0 ? '' : (diff > 0 ? "up" : "down");
+    data.valueCountSelect = jsonObjectClosed.total;
+    data.valueCountAll = jsonObjectAll.total;
+    data.value = isNaN(value) ? 0 : value.toFixed(0);
+    data.displayCount = !(typeof SURI_DISPLAY_COUNT === 'undefined' || SURI_DISPLAY_COUNT === "false");
 
     return JSON.stringify(data);
 }
