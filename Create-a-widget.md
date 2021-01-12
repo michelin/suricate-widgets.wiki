@@ -40,7 +40,7 @@ This file is a template that will be compiled with [Mustache](https://mustache.g
 * Display parameters from the "params.yml" file or the "description.yml" file of the related category
 * Display conditional content
 
-Note: The variable **SURI_INSTANCE_ID** is available. This a unique ID that identifies the widget instanciation on a dashboard. So, if you need to select the widget to use it in JavaScript or CSS, you can use the selector **.widget-{{SURI_INSTANCE_ID}}**.
+Note: The variable **SURI_INSTANCE_ID** is available. This a unique ID that identifies the widget instanciation on a dashboard. So, if you need to select the widget to use it in JavaScript or CSS, you can use the class selector **.widget-{{SURI_INSTANCE_ID}}**.
 
 As in the example above, it is possible to add custom JavaScript or calls to JavaScript libraries for some additional treatments.
 
@@ -167,28 +167,29 @@ function run (){
 }
 ```
 
-## **Style.css**
+## 📄 **Style.css**
 
-_This file used to display the widget style._
+This file is used to add CSS style to the widget.
 
-:warning: Informations
-* It's a pure CSS style file.
-* All widget syle must be prefixed by **".widget.< technicalname >"** (The technical name is defined in the _description.yml_ file of the widget)
+Usage information:
+* It is a pure CSS style file.
+* All the classes have to be prefixed by **".widget.<technicalname>"**. The technical name is the one defined in the _description.yml_ file of the widget.
 
 ```CSS
-/* Example of a Widget CSS file */
-
-.widget.gituser {
-    background-color:#47bbb3;
+.widget.jirameter {
+    background-color: #9c4274;
 }
-.widget.gituser .title {
-    color: rgba(255, 255, 255, 0.7);
-}
-.widget.gituser .value {
+.widget.jirameter input.meter {
+    background-color: #662b4c;
     color: #fff;
 }
-.widget.gituser .change-rate i {
-    margin-right:4px;
+.widget.jirameter .nbJira {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    padding: 5px 0 5px 0;
+}
+.widget.jirameter .title {
+    color: rgba(255, 255, 255, 0.7);
 }
 ```
 
