@@ -120,7 +120,7 @@ Here is the full list of available parameters for the _params.yml_ file:
 | name              | true     | The name of the variable. It has to start with the keyword "_SURI__". Then the variable can be used in the _script.js_ file and the _content.html_ file. It will hold the value set by the user in the Suricate application. |
 | description       | true     | The description of the parameter. Describe the expected value. It will be display as an input label to the user. |
 | type              | true     | The data type of the parameter. <br /> Here is the full list of available types to define in uppercase: <ul><li>**TEXT** - display a text input</li> <li>**SECRET** - display a password input</li> <li>**BOOLEAN** - display a check box</li> <li>**NUMBER** - display a number input</li> <li>**COMBO** - display a combo box</li> <li>**MULTIPLE** - display a combo box with check boxes</li> <li>**FILE** - display a file upload input</li></ul> |
-| possibleValuesMap | false    | Contains the possible values of a combo box. This has to be set if the type of the parameter is **COMBO** or **MULTIPLE**. <br />  There are two information to set: <ul><li>**jsKey** - The key of the option, especially to use it in the _script.js_ file</li> <li>**value** - The related value displayed to the user in the Suricate application</li></ul>|
+| possibleValuesMap | false    | Contains the possible values of a combo box. This has to be set if the type of the parameter is **COMBO** or **MULTIPLE**. <br /> There are two information to set: <ul><li>**jsKey** - The key of the option, especially to use it in the _script.js_ file</li> <li>**value** - The related value displayed to the user in the Suricate application</li></ul>|
 | defaultValue      | false    | The default value to set to the parameter. It will be displayed in the input by default in the Suricate application |
 | usageExample      | false    | An example of how to fill the parameter |
 | required          | true     | Define if the parameter is required or not |
@@ -131,14 +131,23 @@ This file is the core of the widget. It contains the business process of the wid
 
 How does the script work ?
 * It is executed by the Spring Boot Back-End with [Nashorn](https://en.wikipedia.org/wiki/Nashorn_(JavaScript_engine)).
-* It has to define a function named _run_. This is the function executed by the Back-End.
-* The calls to the REST APIs have to be done by invoking **Packages.call()**. It will invoke the [_call_ method](https://github.com/suricate-io/suricate/blob/dev/src/main/java/io/suricate/monitoring/services/nashorn/script/NashornWidgetScript.java) defined in Java and submit the request to the REST API with the _okhttp_ library. This method accepts multiples parameters:
-    * **url** - the URL of the endpoint to call.
-    * **headerName** - the name of a header to add. Can be used for example to add an _Authorization_ header.
-    * **headerValue** - the value to set to the added header.
-    * **returnHeader** - the name of the header that we want the value to be returned. Can be null.
-* All the data returned by the _run_ function have to be stringified in a JSON format.
-* Two variables are injected in the script:
+* It has to define a function named _run_. This is the function executed by the Back-End. All the data returned by the _run_ function have to be stringified in a JSON format.
+* The calls to the REST APIs have to be done by invoking **Packages.get()** or **Packages.post()**. It will invoke one of [the _get_ or _post_ methods](https://github.com/suricate-io/suricate/blob/dev/src/main/java/io/suricate/monitoring/services/nashorn/script/NashornWidgetScript.java) defined in Java according to the given parameters, and submit the request to the REST API with the _okhttp_ library. 
+
+    * The _get_ method accepts these parameters:
+        * **url** - the URL of the endpoint to call.
+        * **headerName** - the name of a header to add. Can be used for example to add an _Authorization_ header.
+        * **headerValue** - the value to set to the added header.
+        * **headerToReturn** - the name of the header that we want the value to be returned.
+
+    * The _post_ method accepts these parameters:
+        * **url** - the URL of the endpoint to call.
+        * **body** - the body of the request. 
+        * **headerName** - the name of a header to add. Can be used for example to add an _Authorization_ header.
+        * **headerValue** - the value to set to the added header.
+        * **mediaType** - the required media type of the response.
+
+* Two variables are injected in the script and can be used:
     * **SURI_PREVIOUS** - contains the previous data computed by the last execution of the widget
     * **SURI_INSTANCE_ID** - contains the ID of the widget instance
 
