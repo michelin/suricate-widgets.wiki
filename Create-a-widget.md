@@ -8,8 +8,6 @@ A widget is a folder containing:
 * A "script.js" file that contains the business logic of the widget in JavaScript
 * A "style.css" file that contains the CSS style of the widget to apply to the HTML
 
-For more information, check the [widgets repository architecture page](https://github.com/suricate-io/widgets/wiki/Widgets-repository-architecture).
-
 ## 📄 **Content.html**
 
 This file displays the widget on Suricate dashboards and give the tile aspect to the widget. It contains the HTML code of the widget.
