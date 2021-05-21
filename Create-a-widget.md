@@ -69,7 +69,7 @@ You'll find below the full list of possible params in this file:
 | info          | false    | Usage information about the widget. What the user have to manually do so the widget can work. |
 | delay         | true     | Duration (in seconds) between each update of the widget. <br /> Can be set to -1 if the widget does not need to start the _script.js_ file. |
 | timeout       | false    | Timeout duration (in seconds) for the widget execution. Force the stop of the widget if it exceeds this duration. |
-| libraries     | false    | A list that contains the names of all the external JavaScript libraries that are required by the widget. <br /> The libraries have to be manually imported into _libraries_ folder at the root of the widget repository. |
+| libraries     | false    | A list that contains the names of all the external JavaScript libraries that are required by the widget. <br /> The libraries have to be manually imported as minified files into _libraries_ folder at the root of the widget repository. |
 
 ## ♐ Image.png
 
