@@ -42,7 +42,7 @@ This file is a template that will be compiled with [Mustache](https://mustache.g
 
 Note: The variable **SURI_INSTANCE_ID** is available. This a unique ID that identifies the widget instanciation on a dashboard. So, if you need to select the widget to use it in JavaScript or CSS, you can use the class selector **.widget-{{SURI_INSTANCE_ID}}**.
 
-As in the example above, it is possible to add custom JavaScript or calls to JavaScript libraries for some additional treatments.
+As in the example above, it is possible to add custom JavaScript or calls to JavaScript libraries to improve the widget display.
 
 ## 📄 **Description.yml**
 
