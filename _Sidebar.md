@@ -1,10 +1,10 @@
 [[Home]]
 
-**Overview**
+## 🚶 Overview
 
-1. [[Widgets repository architecture]]
+* [[Widgets repository architecture]]
 
-**Getting started**
+## 🏃 Getting started
 
-1. [[Create a widget category]]
-2. [[Create a widget]]
+* [[Create a widget category]]
+* [[Create a widget]]
