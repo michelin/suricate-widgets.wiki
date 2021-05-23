@@ -6,5 +6,5 @@
 
 ## 🏃 Getting started
 
-* [[Create a widget category]]
+* [[Create a category]]
 * [[Create a widget]]
