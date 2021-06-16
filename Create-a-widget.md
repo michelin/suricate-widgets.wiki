@@ -121,6 +121,7 @@ Here is the full list of available parameters for the _params.yml_ file:
 | possibleValuesMap | false    | Contains the possible values of a combo box. This has to be set if the type of the parameter is **COMBO** or **MULTIPLE**. <br /> There are two information to set: <ul><li>**jsKey** - The key of the option, especially to use it in the _script.js_ file</li> <li>**value** - The related value displayed to the user in the Suricate application</li></ul>|
 | defaultValue      | false    | The default value to set to the parameter. It will be displayed in the input by default in the Suricate application |
 | usageExample      | false    | An example of how to fill the parameter |
+| usageTooltip      | false    | A message to display in a tooltip when configuring the widget |
 | required          | true     | Define if the parameter is required or not |
 
 ## 📜 **Script.js**
